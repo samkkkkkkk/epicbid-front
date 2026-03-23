@@ -5,6 +5,7 @@ import MyPage from '@/pages/auth/MyPage';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import ProductListPage from '@/pages/product/ProductListPage';
 import ProductDetailPage from '@/pages/product/ProductDetailPage';
+import ProductCreatePage from '@/pages/admin/ProductCreatePage';
 import Header from '@/components/Header';
 
 function App() {
@@ -16,6 +17,11 @@ function App() {
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/products" element={<ProductListPage />} />
+        <Route path="/admin/products/new" element={
+          <ProtectedRoute>
+            <ProductCreatePage />
+          </ProtectedRoute>
+        } />
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route 
           path="/me" 

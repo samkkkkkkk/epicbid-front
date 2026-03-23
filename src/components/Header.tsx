@@ -46,6 +46,7 @@ const Header = () => {
         <nav className="header-nav">
           {isAuthenticated ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <Link to="/admin/products/new" className="nav-link" style={{ fontSize: '0.875rem', backgroundColor: '#e0f2fe', padding: '0.4rem 0.8rem', borderRadius: '4px' }}>상품 등록</Link>
               {user && <span className="nav-user-info">{user.email}님</span>}
               <Link to="/me" className="nav-link">마이페이지</Link>
               <button onClick={handleLogout} className="nav-button">로그아웃</button>
