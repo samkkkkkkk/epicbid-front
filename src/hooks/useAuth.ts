@@ -1,20 +1,25 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useAuthStore } from '@/store/authStore';
 
 const useAuth = () => {
-  const [token, setToken] = useState<string | null>(localStorage.getItem('accessToken'));
+  const token = useAuthStore((state) => state.token);
+  const user = useAuthStore((state) => state.user);
+  const setToken = useAuthStore((state) => state.setToken);
+  const setUser = useAuthStore((state) => state.setUser);
+  const logout = useAuthStore((state) => state.logout);
 
   const saveToken = useCallback((newToken: string) => {
-    localStorage.setItem('accessToken', newToken);
     setToken(newToken);
-  }, []);
+  }, [setToken]);
 
   const removeToken = useCallback(() => {
-    localStorage.removeItem('accessToken');
-    setToken(null);
-  }, []);
+    logout();
+  }, [logout]);
 
   return {
     token,
+    user,
+    setUser,
     saveToken,
     removeToken,
     isAuthenticated: !!token,

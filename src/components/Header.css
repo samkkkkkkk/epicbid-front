@@ -1,0 +1,101 @@
+.header-container {
+  background-color: #E0F2FE; /* 하늘색 배경 계열 (sky-100) */
+  border-bottom: 1px solid #BAE6FD; /* 하늘색 보더 (sky-200) */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0369A1; /* 더 짙은 하늘색 텍스트 (sky-700) */
+  text-decoration: none;
+  letter-spacing: -0.025em;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: #0284C7; /* 기본 링크 텍스트 (sky-600) */
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #0369A1;
+  text-decoration: underline;
+}
+
+.nav-button {
+  background: white;
+  color: #0284C7;
+  border: 1px solid #0284C7;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+}
+
+.nav-button:hover {
+  background: #F0F9FF; /* sky-50 상호작용 배경 */
+}
+
+.nav-button-primary {
+  background-color: #0284C7;
+  color: white;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+}
+
+.nav-button-primary:hover {
+  background-color: #0369A1;
+  color: white;
+  text-decoration: none;
+}
+
+.header-categories {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-left: 2rem;
+  flex: 1;
+}
+
+.header-categories .nav-link {
+  font-size: 1rem;
+  color: #0369A1;
+  opacity: 0.7;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.header-categories .nav-link:hover {
+  opacity: 1;
+}
+
+.header-categories .nav-link.active {
+  opacity: 1;
+  font-weight: 700;
+  border-bottom-color: #0369A1;
+}

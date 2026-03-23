@@ -11,9 +11,9 @@ interface UserProfile {
 
 export const useMyPage = () => {
   const navigate = useNavigate();
-  const { removeToken } = useAuth();
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { removeToken, user, setUser } = useAuth();
+  const [profile, setProfile] = useState<UserProfile | null>(user as UserProfile | null);
+  const [loading, setLoading] = useState(!user);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -21,6 +21,7 @@ export const useMyPage = () => {
       try {
         const data = await getMe();
         setProfile(data);
+        setUser(data);
       } catch (err: any) {
         setError('사용자 정보를 불러올 수 없습니다.');
         if (err.response?.status === 401 || err.response?.status === 403) {
@@ -32,7 +33,7 @@ export const useMyPage = () => {
     };
 
     fetchProfile();
-  }, [removeToken]);
+  }, [removeToken, setUser]);
 
   const handleLogout = () => {
     removeToken();
